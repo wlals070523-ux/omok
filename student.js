@@ -24,8 +24,8 @@ async function enter(isNew) {
     catch (e0) { cred = await createUserWithEmailAndPassword(auth, nickToEmail(n), p); }
     const u = ref(db, `users/${cred.user.uid}`);
     if (!(await get(u)).exists()) await set(u, { nickname: n });
-    joining = false;
     await start(cred.user);
+    joining = false;
     msg("");
   } catch (e) {
     joining = false;

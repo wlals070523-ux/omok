@@ -21,7 +21,7 @@ onAuthStateChanged(auth, async user => {
   if (!ok) return;
   offs.push(onValue(ref(db, "users"), s => { users = s.val() || {}; render(); }));
   offs.push(onValue(ref(db, "matches"), s => { matches = s.val() || {}; render(); }));
-  const last = localStorage.getItem("omokRoom");
+  const last = localStorage.getItem("omokRoom") || "omok";
   if (last) { $("room").value = last; open(); }
 });
 
