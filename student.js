@@ -11,17 +11,17 @@ const show = v => ["loginView","lobbyView","gameView"].forEach(id => $(id).hidde
 $("roomLabel").textContent = room ? `· ${room} 방` : "";
 
 async function enter(isNew) {
-  const n = $("nick").value.trim(), p = $("pin").value;
+  const n = $("nick").value.trim(), p = "omok-free-2026";
   const msg = t => $("loginMsg").textContent = t;
   if (!validRoom(room)) return msg("선생님이 보내 준 링크로 다시 들어와 주세요.");
   if (!validNick(n)) return msg("닉네임은 한글·영어·숫자 2~10자예요.");
-  if (!/^\d{6}$/.test(p)) return msg("비밀번호는 숫자 6자리예요.");
   msg("확인 중...");
-  $("loginBtn").disabled = $("joinBtn").disabled = true;
+  $("loginBtn").disabled = true;
   joining = true;
   try {
-    const fn = isNew ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
-    const cred = await fn(auth, nickToEmail(n), p);
+    let cred;
+    try { cred = await signInWithEmailAndPassword(auth, nickToEmail(n), p); }
+    catch (e0) { cred = await createUserWithEmailAndPassword(auth, nickToEmail(n), p); }
     const u = ref(db, `users/${cred.user.uid}`);
     if (!(await get(u)).exists()) await set(u, { nickname: n });
     joining = false;
@@ -33,11 +33,10 @@ async function enter(isNew) {
       : e.code === "auth/invalid-credential" ? "닉네임이나 비밀번호가 달라요."
       : "들어가지 못했어요: " + (e.code || e.message));
   }
-  $("loginBtn").disabled = $("joinBtn").disabled = false;
+  $("loginBtn").disabled = false;
 }
 $("loginBtn").onclick = () => enter(false);
-$("joinBtn").onclick = () => enter(true);
-$("pin").onkeydown = e => { if (e.key === "Enter") enter(false); };
+$("nick").onkeydown = e => { if (e.key === "Enter") enter(false); };
 
 onAuthStateChanged(auth, user => {
   if (joining) return;
