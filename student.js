@@ -3,7 +3,7 @@ import { auth, db, signInWithEmailAndPassword, createUserWithEmailAndPassword, s
 import { nickToEmail, validNick, validRoom, esc, judge, record, drawBoard } from "./game.js";
 
 const $ = id => document.getElementById(id);
-const room = new URLSearchParams(location.search).get("room") || "";
+const room = new URLSearchParams(location.search).get("room") || "omok";
 let uid = null, nick = "", offs = [], matchOff = null, matchId = null, match = null, picked = null, seen = null;
 let joining = false;
 
