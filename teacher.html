@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오목 교사용</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+  <h1>🧑‍🏫 오목 교사용</h1>
+
+  <section id="loginView" class="card" hidden>
+    <h2>교사 로그인</h2>
+    <input id="email" type="email" placeholder="교사 이메일" autocomplete="username">
+    <input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button class="btn" id="loginBtn">로그인</button>
+    <p class="msg" id="loginMsg"></p>
+  </section>
+
+  <div id="app" hidden>
+    <div class="card">
+      <div class="row between"><h2>1. 방 열기</h2><button class="btn sub" id="logoutBtn">로그아웃</button></div>
+      <div class="row">
+        <input id="room" maxlength="20" placeholder="방 이름 (예: 5-2)" style="width:200px;margin:0">
+        <button class="btn" id="openBtn">방 열기</button>
+        <button class="btn sub" id="copyBtn" disabled>학생 링크 복사</button>
+      </div>
+      <p class="muted" id="link"></p>
+    </div>
+
+    <div id="roomArea" hidden>
+      <div class="card">
+        <h2>2. 매치 만들기 <span class="muted" id="count"></span></h2>
+        <p class="muted">두 명을 차례로 누르면 먼저 누른 학생이 흑(선공)이에요.</p>
+        <div class="people" id="people"></div>
+        <div class="row">
+          <button class="btn" id="pairBtn" disabled>선택한 2명 매치</button>
+          <button class="btn sub" id="autoBtn">남은 학생 무작위 매치</button>
+        </div>
+        <p class="msg" id="msg"></p>
+      </div>
+      <div class="card"><h2>진행 중인 게임</h2><table><tbody id="live"></tbody></table></div>
+      <div class="card" id="watchCard" hidden>
+        <div class="row between"><h2 id="watchTitle"></h2><button class="btn sub" id="closeBtn">닫기</button></div>
+        <div class="board" id="board"></div>
+      </div>
+    </div>
+
+    <div class="card"><h2>전체 전적</h2>
+      <table><thead><tr><th>닉네임</th><th>승</th><th>패</th><th>무</th></tr></thead><tbody id="rank"></tbody></table>
+    </div>
+  </div>
+</main>
+<script type="module" src="teacher.js"></script>
+</body>
+</html>
